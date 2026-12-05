@@ -1,8 +1,13 @@
 import { Controller, Get } from '@nestjs/common';
-import { CreateHabitDto } from "./CreateHabit.dto.js";
 import { HabitService } from "./habit.service.js";
 
 @Controller('habits')
 export class HabitController {
-    constructor(private readonly habitService: HabitService ) {}
+    constructor(private readonly service: HabitService ) {}
+
+    @Get()
+    async findAll() {
+        const habits = await this.service.findAll();
+        return habits;
+    }
 }
