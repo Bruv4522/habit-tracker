@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Repository } from "typeorm";
 import { Habit } from "./entities/habit.entity.js";
 import { InjectRepository } from '@nestjs/typeorm';
+import { CreateHabitDto } from "./dto/create-habit.dto.js";
 
 @Injectable()
 export class HabitService {
@@ -23,5 +24,10 @@ export class HabitService {
     async findByName(name: string) {
         const habits = await this.repo.findBy({ name: name });
         return habits;
+    }
+
+    async create(habit: CreateHabitDto) {
+        const saved_habit = this.repo.save(habit);
+        return saved_habit;
     }
 }
