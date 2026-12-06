@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { HabitModule } from './habit/habit.module.js';
+import { CompletionModule } from './completion/completion.module.js';
 
 @Module({
   controllers: [AppController],
@@ -17,6 +18,7 @@ import { HabitModule } from './habit/habit.module.js';
       autoLoadEntities: true,
       synchronize: true,
     }),
+    CompletionModule,
   ],
 })
 export class AppModule {}

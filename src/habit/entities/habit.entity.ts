@@ -1,4 +1,5 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany, type Relation } from 'typeorm';
+import { Completion } from './completion.entity.js';
 
 @Entity('habits')
 export class Habit {
@@ -19,4 +20,10 @@ export class Habit {
 
     @UpdateDateColumn()
     updatedAt!: Date;
+
+    @OneToMany(
+        () => Completion,
+        completion => completion.habit
+    )
+    completions!: Relation<Completion[]>;
 }
