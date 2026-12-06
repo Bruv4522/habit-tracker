@@ -30,4 +30,9 @@ export class HabitService {
         const saved_habit = this.repo.save(habit);
         return saved_habit;
     }
+
+    async update(id: string, habit: CreateHabitDto) {
+        const updated = await this.repo.update(id, { name: habit.name, description: habit.description });
+        return updated;
+    }
 }
