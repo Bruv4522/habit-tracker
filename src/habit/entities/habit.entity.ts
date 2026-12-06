@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany, type Relation } from 'typeorm';
-import { Completion } from './completion.entity.js';
+import { Completion } from '../../completion/entities/completion.entity.js';
 
 @Entity('habits')
 export class Habit {
