@@ -2,6 +2,7 @@ import { Controller, Get, Post, Put, Param, Body } from '@nestjs/common';
 import { HabitService } from "./habit.service.js";
 import { CreateHabitDto } from "./dto/create-habit.dto.js";
 import { UpdateHabitDto } from "./dto/update-habit.dto.js";
+import { ParseUUIDPipe } from '@nestjs/common';
 
 @Controller('habits')
 export class HabitController {
@@ -14,7 +15,9 @@ export class HabitController {
     }
 
     @Get("/id/:id")
-    async findById(@Param('id') id: string) {
+    async findById(
+        @Param('id', new ParseUUIDPipe({ version: 'all' })) id: string
+    ) {
         const habit = await this.service.findById(id);
         return habit;
     }

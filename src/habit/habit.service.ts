@@ -3,6 +3,7 @@ import { Repository } from "typeorm";
 import { Habit } from "./entities/habit.entity.js";
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateHabitDto } from "./dto/create-habit.dto.js";
+import { NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class HabitService {
@@ -18,6 +19,11 @@ export class HabitService {
 
     async findById(id: string) {
         const habit = await this.repo.findOne({ where: { id } });
+
+        if (!habit) {
+            throw new NotFoundException("Habit not found");
+        }
+
         return habit;
     }
 
@@ -32,6 +38,12 @@ export class HabitService {
     }
 
     async update(id: string, habit: CreateHabitDto) {
+        const habit_that_exists = await this.repo.findOneBy({ id: id });
+
+        if (!habit_that_exists) {
+            throw new NotFoundException("Habit not found");
+        }
+
         const updated = await this.repo.update(id, { name: habit.name, description: habit.description });
         return updated;
     }
