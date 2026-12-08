@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Param, Body } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body } from '@nestjs/common';
 import { HabitService } from "./habit.service.js";
 import { CreateHabitDto } from "./dto/create-habit.dto.js";
 import { UpdateHabitDto } from "./dto/update-habit.dto.js";
@@ -43,5 +43,13 @@ export class HabitController {
 
         const updated = await this.service.update(habit.id, created_habit);
         return updated;
+    }
+
+    @Delete("/delete/:id")
+    async remove(
+        @Param('id', new ParseUUIDPipe({ version: 'all' })) id: string
+    ) {
+        const removed = await this.service.remove(id);
+        return removed;
     }
 }

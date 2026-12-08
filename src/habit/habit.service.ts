@@ -47,4 +47,15 @@ export class HabitService {
         const updated = await this.repo.update(id, { name: habit.name, description: habit.description });
         return updated;
     }
+
+    async remove(id: string) {
+        const habit_that_exists = await this.repo.findOneBy({ id: id });
+
+        if (!habit_that_exists) {
+            throw new NotFoundException("Habit not found");
+        }
+
+        const removed = await this.repo.remove(habit_that_exists);
+        return removed;
+    }
 }
